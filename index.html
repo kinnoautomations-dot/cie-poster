@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Intelligence Engine</title>
+<style>
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666;
+  --color-text-tertiary: #999;
+  --color-background-secondary: #f5f5f5;
+  --color-border-secondary: #e0e0e0;
+  --color-border-tertiary: #eee;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+@media(prefers-color-scheme:dark){
+  :root {
+    --color-text-primary: #e8e8e8;
+    --color-text-secondary: #aaa;
+    --color-text-tertiary: #777;
+    --color-background-secondary: #1e1e1e;
+    --color-border-secondary: #333;
+    --color-border-tertiary: #2a2a2a;
+  }
+  body { background: #111; }
+}
+body { display: flex; justify-content: center; padding: 20px; }
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.poster{font-family:var(--font-sans);padding:20px 16px;max-width:680px}
+.lvl-strip{display:flex;gap:4px;margin-bottom:20px}
+.lvl{flex:1;padding:8px 6px;border-radius:var(--border-radius-md);text-align:center}
+.lvl-a{background:#E1F5EE}.lvl-b{background:#E6F1FB}.lvl-c{background:#EEEDFE}.lvl-d{background:#FAEEDA}
+@media(prefers-color-scheme:dark){.lvl-a{background:#04342C}.lvl-b{background:#042C53}.lvl-c{background:#26215C}.lvl-d{background:#412402}}
+.lvl strong{display:block;font-size:11px;font-weight:500;margin-bottom:2px}
+.lvl span{font-size:10px;line-height:1.3;display:block}
+.lvl-a strong{color:#085041}.lvl-b strong{color:#0C447C}.lvl-c strong{color:#3C3489}.lvl-d strong{color:#633806}
+.lvl-a span{color:#0F6E56}.lvl-b span{color:#185FA5}.lvl-c span{color:#534AB7}.lvl-d span{color:#854F0B}
+@media(prefers-color-scheme:dark){.lvl-a strong{color:#9FE1CB}.lvl-b strong{color:#B5D4F4}.lvl-c strong{color:#CECBF6}.lvl-d strong{color:#FAC775}.lvl-a span{color:#5DCAA5}.lvl-b span{color:#85B7EB}.lvl-c span{color:#AFA9EC}.lvl-d span{color:#EF9F27}}
+.conn{display:flex;justify-content:center;padding:6px 0}
+.conn-line{width:2px;height:18px;background:var(--color-border-secondary)}
+.phase{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:4px}
+.phase-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.phase-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.pn-1{background:#E1F5EE;color:#085041}
+.pn-2{background:#EEEDFE;color:#3C3489}
+.pn-3{background:#EEEDFE;color:#3C3489}
+.pn-4{background:#E6F1FB;color:#0C447C}
+.pn-5{background:#FAEEDA;color:#633806}
+.pn-6{background:#FAECE7;color:#712B13}
+.pn-7{background:#FAECE7;color:#712B13}
+.pn-8{background:#E1F5EE;color:#085041}
+@media(prefers-color-scheme:dark){.pn-1{background:#04342C;color:#9FE1CB}.pn-2,.pn-3{background:#26215C;color:#CECBF6}.pn-4{background:#042C53;color:#B5D4F4}.pn-5{background:#412402;color:#FAC775}.pn-6,.pn-7{background:#4A1B0C;color:#F5C4B3}.pn-8{background:#04342C;color:#9FE1CB}}
+.phase-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.tiers{display:flex;gap:6px;margin-bottom:8px}
+.tier{flex:1;padding:8px;border-radius:var(--border-radius-md)}
+.t1{background:#E1F5EE}@media(prefers-color-scheme:dark){.t1{background:#04342C}}
+.t2{background:#E6F1FB}@media(prefers-color-scheme:dark){.t2{background:#042C53}}
+.t3{background:#FAEEDA}@media(prefers-color-scheme:dark){.t3{background:#412402}}
+.tier-t{font-size:11px;font-weight:500;margin-bottom:3px}
+.t1 .tier-t{color:#085041}@media(prefers-color-scheme:dark){.t1 .tier-t{color:#9FE1CB}}
+.t2 .tier-t{color:#0C447C}@media(prefers-color-scheme:dark){.t2 .tier-t{color:#B5D4F4}}
+.t3 .tier-t{color:#633806}@media(prefers-color-scheme:dark){.t3 .tier-t{color:#FAC775}}
+.tier-d{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.min-data{font-size:11px;color:var(--color-text-secondary);padding:6px 8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.split{display:flex;gap:8px}
+.col{flex:1;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px}
+.col-head{font-size:13px;font-weight:500;text-align:center;padding:6px;border-radius:var(--border-radius-md);margin-bottom:8px}
+.col-img .col-head{background:#EEEDFE;color:#3C3489}
+.col-vid .col-head{background:#E1F5EE;color:#085041}
+@media(prefers-color-scheme:dark){.col-img .col-head{background:#26215C;color:#CECBF6}.col-vid .col-head{background:#04342C;color:#9FE1CB}}
+.f-item{margin-bottom:6px}
+.f-title{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.f-val{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.hooks{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.hook{font-size:9px;padding:2px 6px;border-radius:10px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.core-q{font-size:10px;color:var(--color-text-tertiary);font-style:italic;padding:6px 0 2px;border-top:0.5px solid var(--color-border-tertiary);margin-top:6px}
+.dx-grid{display:flex;flex-direction:column;gap:4px}
+.dx{display:flex;gap:6px;align-items:stretch}
+.dx-s{flex:0 0 46%;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 8px;font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.dx-a{display:flex;align-items:center;color:var(--color-text-tertiary);font-size:12px}
+.dx-i{flex:1;background:#EEEDFE;border-radius:var(--border-radius-md);padding:6px 8px;font-size:10px;color:#3C3489;line-height:1.4}
+@media(prefers-color-scheme:dark){.dx-i{background:#26215C;color:#CECBF6}}
+.scores{display:flex;gap:6px}
+.sc{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 8px;text-align:center}
+.sc-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.sc-items{font-size:10px;color:var(--color-text-secondary);line-height:1.5}
+.hyp{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.hyp-r{display:flex;gap:6px;align-items:baseline}
+.hyp-l{flex:0 0 80px;font-size:10px;font-weight:500;color:var(--color-text-primary);text-align:right}
+.hyp-v{flex:1;font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.emo{display:flex;gap:6px;margin-top:8px}
+.emo-c{flex:1;padding:6px 8px;border-radius:var(--border-radius-md);text-align:center}
+.emo-cold{background:#E6F1FB}@media(prefers-color-scheme:dark){.emo-cold{background:#042C53}}
+.emo-warm{background:#FAEEDA}@media(prefers-color-scheme:dark){.emo-warm{background:#412402}}
+.emo-hot{background:#FCEBEB}@media(prefers-color-scheme:dark){.emo-hot{background:#501313}}
+.emo-t{font-size:11px;font-weight:500;margin-bottom:2px}
+.emo-cold .emo-t{color:#0C447C}@media(prefers-color-scheme:dark){.emo-cold .emo-t{color:#B5D4F4}}
+.emo-warm .emo-t{color:#633806}@media(prefers-color-scheme:dark){.emo-warm .emo-t{color:#FAC775}}
+.emo-hot .emo-t{color:#791F1F}@media(prefers-color-scheme:dark){.emo-hot .emo-t{color:#F7C1C1}}
+.emo-d{font-size:9px;color:var(--color-text-secondary);line-height:1.4}
+.it-list{display:flex;flex-direction:column;gap:3px}
+.it{display:flex;gap:8px;align-items:center;padding:5px 8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.it-n{width:18px;height:18px;border-radius:50%;background:#EEEDFE;color:#534AB7;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+@media(prefers-color-scheme:dark){.it-n{background:#26215C;color:#AFA9EC}}
+.it-t{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.it-d{font-size:10px;color:var(--color-text-secondary)}
+.formula{font-size:11px;color:var(--color-text-secondary);text-align:center;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-top:6px}
+.formula strong{color:var(--color-text-primary);font-weight:500}
+.kb-grid{display:flex;gap:6px}
+.kb{flex:1;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.kb-t{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.kb-d{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.loop{text-align:center;margin-top:10px;font-size:11px;color:var(--color-text-tertiary);padding:8px;border:1px dashed var(--color-border-secondary);border-radius:var(--border-radius-md)}
+</style>
+
+<div class="poster">
+
+<div class="lvl-strip">
+<div class="lvl lvl-a"><strong>A: Business</strong><span>CPA, ROAS, MER, Contribution</span></div>
+<div class="lvl lvl-b"><strong>B: Conversion chain</strong><span>CTR, CPC, LPV, CVR, AOV</span></div>
+<div class="lvl lvl-c"><strong>C: Creative</strong><span>Hook, Angle, Offer, Proof, CTA</span></div>
+<div class="lvl lvl-d"><strong>D: Kontext</strong><span>Audience, Placement, Funnel, LP</span></div>
+</div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-1">1</div><div class="phase-title">Winner erkennen</div></div>
+<div class="tiers">
+<div class="tier t1"><div class="tier-t">Tier 1: Business winner</div><div class="tier-d">CPA unter ziel, ROAS über ziel, contribution positiv</div></div>
+<div class="tier t2"><div class="tier-t">Tier 2: Scalable winner</div><div class="tier-d">Stabil bei mehr spend, keine fatigue, mehrere placements</div></div>
+<div class="tier t3"><div class="tier-t">Tier 3: Diagnostic winner</div><div class="tier-d">Nicht profitabel, aber isolierbares signal (hook, angle, proof)</div></div>
+</div>
+<div class="min-data">Mindestdaten: 8k+ impressions, 50-100 conversions, 5-7 tage. Kill-regel: 2x ziel-CPA ohne zielnähe = pausieren.</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-2">2</div><div class="phase-title">Creative zerlegen — feature map</div></div>
+<div class="split">
+<div class="col col-img">
+<div class="col-head">Image ad</div>
+<div class="f-item"><div class="f-title">Visual focus</div><div class="f-val">Produktfokus, gesicht/creator, problem-szene, ergebnis, vergleich, preis</div></div>
+<div class="f-item"><div class="f-title">Visuelle hierarchie</div><div class="f-val">Was sieht man 1./2.? Blickführung klar? Offer in unter 1s lesbar?</div></div>
+<div class="f-item"><div class="f-title">Layout</div><div class="f-val">Product only, UGC screenshot, review, offer card, before/after, comparison</div></div>
+<div class="f-item"><div class="f-title">Text im bild</div><div class="f-val">Headline, claim, offer, badge, preisanker, sterne</div></div>
+<div class="f-item"><div class="f-title">Proof</div><div class="f-val">Reviews, testimonials, zahlen, vorher/nachher, experte</div></div>
+<div class="f-item"><div class="f-title">Design</div><div class="f-val">UGC vs polished, clean vs crowded, warm vs clinical</div></div>
+<div class="hooks"><span class="hook">Audience callout</span><span class="hook">Bold claim</span><span class="hook">Problem/pain</span><span class="hook">Social proof</span><span class="hook">Deal</span><span class="hook">Contrarian</span><span class="hook">Curiosity</span></div>
+<div class="core-q">Warum stoppt das bild und warum ist die botschaft in unter 1s klar?</div>
+</div>
+<div class="col col-vid">
+<div class="col-head">Video ad</div>
+<div class="f-item"><div class="f-title">Hook (0-3s)</div><div class="f-val">Erste szene, erste aussage, overlay, hook-typ, pattern interrupt?</div></div>
+<div class="f-item"><div class="f-title">Story-struktur</div><div class="f-val">Hook → problem → agitation → lösung → demo → proof → CTA</div></div>
+<div class="f-item"><div class="f-title">Retention-mapping</div><div class="f-val">Drop 1-3s, nach hook, bei story-shift, vor CTA, peaks/rewatches</div></div>
+<div class="f-item"><div class="f-title">Produktionsstil</div><div class="f-val">UGC selfie, talking head, B-roll+VO, demo, founder, motion graphics</div></div>
+<div class="f-item"><div class="f-title">Schnitt / sound</div><div class="f-val">Schnittrate, captions, musik/SFX, voice-tonalität, jump cuts</div></div>
+<div class="f-item"><div class="f-title">Proof im video</div><div class="f-val">Creator glaubwürdig? Produkt/anwendung/ergebnis sichtbar? Zahlen?</div></div>
+<div class="hooks"><span class="hook">Audience callout</span><span class="hook">Bold claim</span><span class="hook">Curiosity</span><span class="hook">Problem</span><span class="hook">Expert</span><span class="hook">Debunk</span><span class="hook">Demo</span><span class="hook">FOMO</span><span class="hook">X reasons</span><span class="hook">Did you know</span><span class="hook">Apology</span><span class="hook">Deal</span></div>
+<div class="core-q">Wo gewinnt/verliert das video aufmerksamkeit, vertrauen und kaufintention?</div>
+</div>
+</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-4">3</div><div class="phase-title">KPI-diagnose</div></div>
+<div class="dx-grid">
+<div class="dx"><div class="dx-s">Hohe CTR + niedrige CVR + schwacher ROAS</div><div class="dx-a">→</div><div class="dx-i">Creative zieht, traffic unqualifiziert. Message mismatch oder LP-problem.</div></div>
+<div class="dx"><div class="dx-s">Niedrige CTR + gute CVR + okay CPA</div><div class="dx-a">→</div><div class="dx-i">Spitz und effizient. Hooks iterieren für mehr volumen.</div></div>
+<div class="dx"><div class="dx-s">Starke hold rate + schwache CTR</div><div class="dx-a">→</div><div class="dx-i">Video wird geschaut, CTA/offer unklar. End-card stärken.</div></div>
+<div class="dx"><div class="dx-s">Starke CTR + gute LPV + schwache CVR</div><div class="dx-a">→</div><div class="dx-i">Kein creative-problem. PDP, preis, trust oder checkout fixen.</div></div>
+<div class="dx"><div class="dx-s">CPA steigt + CTR sinkt + frequency steigt</div><div class="dx-a">→</div><div class="dx-i">Creative fatigue. Hook-swap oder format-flip, nicht neues audience.</div></div>
+<div class="dx"><div class="dx-s">Niedriger CPM + niedrige CTR</div><div class="dx-a">→</div><div class="dx-i">Meta liefert günstig, niemand reagiert. Creative komplett neu.</div></div>
+</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-5">4</div><div class="phase-title">Scoring — drei scores pro ad</div></div>
+<div class="scores">
+<div class="sc"><div class="sc-name">Attention</div><div class="sc-items">Hook rate<br>CTR outbound<br>Hold rate<br>Completion rate</div></div>
+<div class="sc"><div class="sc-name">Conversion</div><div class="sc-items">LPV-rate<br>CVR<br>CPA / NC-CPA<br>ROAS</div></div>
+<div class="sc"><div class="sc-name">Learning</div><div class="sc-items">Isolierbar?<br>Neuartig?<br>Replizierbar?<br>Genug daten?</div></div>
+</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-6">5</div><div class="phase-title">Hypothese formulieren</div></div>
+<div class="hyp">
+<div class="hyp-r"><div class="hyp-l">Beobachtung</div><div class="hyp-v">Was ist passiert? KPIs + creative-element benennen</div></div>
+<div class="hyp-r"><div class="hyp-l">Hebel</div><div class="hyp-v">Welches element war wahrscheinlich entscheidend?</div></div>
+<div class="hyp-r"><div class="hyp-l">Warum</div><div class="hyp-v">Psychologische oder strukturelle logik dahinter</div></div>
+<div class="hyp-r"><div class="hyp-l">Test-variante</div><div class="hyp-v">Welche neue version testen wir daraus?</div></div>
+</div>
+<div class="emo">
+<div class="emo-c emo-cold"><div class="emo-t">Cold</div><div class="emo-d">Neugier, überraschung, identifikation</div></div>
+<div class="emo-c emo-warm"><div class="emo-t">Warm</div><div class="emo-d">Vertrauen, zugehörigkeit, social proof</div></div>
+<div class="emo-c emo-hot"><div class="emo-t">Hot</div><div class="emo-d">Urgency, risikoreduktion, FOMO</div></div>
+</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-7">6</div><div class="phase-title">Iterieren und testen</div></div>
+<div class="it-list">
+<div class="it"><div class="it-n">1</div><div><span class="it-t">Hook</span> <span class="it-d">— gleicher angle, neuer hook</span></div></div>
+<div class="it"><div class="it-n">2</div><div><span class="it-t">Angle</span> <span class="it-d">— gleicher hook, neuer verkaufswinkel</span></div></div>
+<div class="it"><div class="it-n">3</div><div><span class="it-t">Proof</span> <span class="it-d">— gleiche botschaft, anderer proof-typ</span></div></div>
+<div class="it"><div class="it-n">4</div><div><span class="it-t">Offer</span> <span class="it-d">— gleiches creative, anderes angebot</span></div></div>
+<div class="it"><div class="it-n">5</div><div><span class="it-t">Format</span> <span class="it-d">— image / video / reel / review-card / founder</span></div></div>
+<div class="it"><div class="it-n">6</div><div><span class="it-t">Audience</span> <span class="it-d">— andere persona oder awareness-stufe</span></div></div>
+</div>
+<div class="formula"><strong>5 hooks x 3 angles x 3 proofs x 2 offers x 2 formate = 180 kombinationen</strong> — du testest die 10-15 besten</div>
+</div>
+
+<div class="conn"><div class="conn-line"></div></div>
+
+<div class="phase">
+<div class="phase-head"><div class="phase-num pn-8">7</div><div class="phase-title">Lernen — knowledge base</div></div>
+<div class="kb-grid">
+<div class="kb"><div class="kb-t">Speichern</div><div class="kb-d">Winners (alle tiers) + informative loser. Hypothesen mit status: offen / bestätigt / widerlegt.</div></div>
+<div class="kb"><div class="kb-t">Muster tracken</div><div class="kb-d">Hook-muster pro produkt, angle-muster pro persona, proof-muster, placement-muster, fatigue-muster.</div></div>
+<div class="kb"><div class="kb-t">Filtern</div><div class="kb-d">Nach produkt, hook-typ, audience, format, funnel-stufe, KPI-ergebnis, winner-tier.</div></div>
+</div>
+<div class="loop">Ergebnis zurück in die knowledge base — hypothesen bestätigen/widerlegen — muster aktualisieren — neue tests generieren — kreislauf beginnt bei phase 1</div>
+</div>
+
+</div></body></html>
